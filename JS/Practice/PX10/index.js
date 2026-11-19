@@ -1,0 +1,2 @@
+/*Create a web page of a checkout page where the quantity, price and list of the products is shown with checkout summary. 
+The summary should modify when the user removes a products, add a suggested product, changes quantity or applies discount*/

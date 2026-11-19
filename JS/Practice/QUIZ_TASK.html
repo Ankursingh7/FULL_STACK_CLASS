@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Quiz App</title>
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f3f4f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #1f2937;
+        }
+        .quiz-container {
+            background: #ffffff;
+            width: 100%;
+            max-width: 500px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .hide {
+            display: none !important;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #4f46e5;
+            text-align: center;
+        }
+
+        p {
+            margin-bottom: 25px;
+            color: #6b7280;
+            line-height: 1.5;
+        }
+
+        .progress-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: #9ca3af;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .options-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            background-color: #4f46e5;
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: #4338ca;
+        }
+
+        .option-btn {
+            background-color: #f9fafb;
+            color: #374151;
+            border: 2px solid #e5e7eb;
+            text-align: left;
+        }
+
+        .option-btn:hover {
+            background-color: #eef2ff;
+            border-color: #818cf8;
+        }
+        .option-btn.correct {
+            background-color: #d1fae5;
+            border-color: #10b981;
+            color: #065f46;
+        }
+
+        .option-btn.wrong {
+            background-color: #fee2e2;
+            border-color: #ef4444;
+            color: #991b1b;
+        }
+
+        .results-card {
+            text-align: center;
+        }
+
+        .score-display {
+            font-size: 48px;
+            font-weight: 800;
+            color: #10b981;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="quiz-container">
+        <div id="start-screen">
+            <h1>General Knowledge Quiz</h1>
+            <p>Welcome! Test your knowledge with this quick 3-question quiz. Click the button below whenever you are ready to begin.</p>
+            <button id="start-btn" class="btn">Start Quiz</button>
+        </div>
+
+        <div id="quiz-screen" class="hide">
+            <div id="progress" class="progress-text">Question 1 of 3</div>
+            <h2 id="question-text" style="margin-bottom: 20px;">Question text goes here?</h2>
+            
+            <div class="options-list">
+                <button class="btn option-btn" data-index="0">Option 1</button>
+                <button class="btn option-btn" data-index="1">Option 2</button>
+                <button class="btn option-btn" data-index="2">Option 3</button>
+                <button class="btn option-btn" data-index="3">Option 4</button>
+            </div>
+
+            <button id="next-btn" class="btn hide">Next Question</button>
+        </div>
+
+        <div id="end-screen" class="hide" class="results-card">
+            <h1>Quiz Completed!</h1>
+            <p>Here is how you performed:</p>
+            <div id="score" class="score-display">0 / 0</div>
+            <button id="restart-btn" class="btn">Try Again</button>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                question: "Which planet is known as the Red Planet?",
+                options: ["Earth", "Mars", "Jupiter", "Saturn"],
+                correct: 1
+            },
+            {
+                question: "What is the capital city of France?",
+                options: ["London", "Berlin", "Paris", "Rome"],
+                correct: 2
+            },
+            {
+                question: "Which ocean is the largest on Earth?",
+                options: ["Atlantic Ocean", "Indian Ocean", "Arctic Ocean", "Pacific Ocean"],
+                correct: 3
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let acceptingAnswers = true;
+
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const endScreen = document.getElementById('end-screen');
+        
+        const startBtn = document.getElementById('start-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const restartBtn = document.getElementById('restart-btn');
+        
+        const questionText = document.getElementById('question-text');
+        const progressText = document.getElementById('progress');
+        const scoreDisplay = document.getElementById('score');
+        const optionButtons = document.querySelectorAll('.option-btn');
+
+        startBtn.addEventListener('click', startQuiz);
+        nextBtn.addEventListener('click', () => {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                showQuestion();
+            } else {
+                showResults();
+            }
+        });
+        restartBtn.addEventListener('click', startQuiz);
+
+        optionButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                if (!acceptingAnswers) return;
+                
+                acceptingAnswers = false;
+                const selectedButton = e.target;
+                const selectedAnswer = parseInt(selectedButton.dataset.index);
+                const currentQuestion = quizData[currentQuestionIndex];
+
+                if (selectedAnswer === currentQuestion.correct) {
+                    selectedButton.classList.add('correct');
+                    score++;
+                } else {
+                    selectedButton.classList.add('wrong');
+                    optionButtons[currentQuestion.correct].classList.add('correct');
+                }
+
+                nextBtn.classList.remove('hide');
+            });
+        });
+
+        function startQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            
+            startScreen.classList.add('hide');
+            endScreen.classList.add('hide');
+            quizScreen.classList.remove('hide');
+            
+            showQuestion();
+        }
+
+        function showQuestion() {
+            resetOptionButtons();
+            acceptingAnswers = true;
+            nextBtn.classList.add('hide');
+
+            const currentQuestion = quizData[currentQuestionIndex];
+            
+            progressText.innerText = `Question ${currentQuestionIndex + 1} of ${quizData.length}`;
+            questionText.innerText = currentQuestion.question;
+            
+            optionButtons.forEach((button, index) => {
+                button.innerText = currentQuestion.options[index];
+            });
+        }
+
+        function resetOptionButtons() {
+            optionButtons.forEach(button => {
+                button.classList.remove('correct', 'wrong');
+            });
+        }
+
+        function showResults() {
+            quizScreen.classList.add('hide');
+            endScreen.classList.remove('hide');
+            scoreDisplay.innerText = `${score} / ${quizData.length}`;
+        }
+    </script>
+</body>
+</html>
