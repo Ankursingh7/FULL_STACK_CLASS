@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Overview</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #eef2f6;
+            color: #172334;
+            line-height: 1.6;
+            padding: 24px;
+        }
+
+        .page {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+            padding: 28px;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            margin: 0 0 12px;
+            font-size: 2.4rem;
+        }
+
+        .hero p {
+            margin: 0;
+            color: #506475;
+            font-size: 1rem;
+        }
+
+        .cards {
+            display: grid;
+            gap: 18px;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.06);
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+        }
+
+        .card h2 {
+            margin: 0 0 10px;
+            font-size: 1.2rem;
+        }
+
+        .card p {
+            margin: 0;
+            color: #556475;
+            font-size: 0.98rem;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 18px;
+            }
+
+            .hero {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="border-dashed border-2 border-black-300">
+        <section class="hero">
+            <h1>Modern CSS Design</h1>
+            <p>CSS transforms page structure into clean, accessible interfaces. It controls typography, spacing, layout, and responsive behavior so content looks polished across every screen.</p>
+        </section>
+
+        <div class="cards">
+            <article class="card">
+                <h2>Layout and Spacing</h2>
+                <p>Use Flexbox and Grid to create flexible structures, align content consistently, and build responsive layouts that adapt from desktop to mobile.</p>
+            </article>
+
+            <article class="card">
+                <h2>Typography and Color</h2>
+                <p>Define readable type scales, subtle contrast, and harmonious color systems to make content easy to scan and visually balanced.</p>
+            </article>
+
+            <article class="card">
+                <h2>Interactive polish</h2>
+                <p>Add transitions, hover states, and gentle motion to make components feel responsive and intuitive without overwhelming the user.</p>
+            </article>
+        </div>
+
+        <div class="badge">Clean and responsive UI</div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Grid Line</title>
+
+    <style>
+        .container {
+            display: grid;
+
+            grid-template-columns: repeat(3,1fr);
+            grid-template-rows: repeat(3, 300px);
+
+            gap: 10px;
+        }
+
+        .box {
+            background-color: white;
+           
+            border: 2px solid black;
+            display: flex;
+           
+            overflow: hidden;
+            flex-direction: column;
+        }
+        .box img{
+            width: 100%;
+            height:250px;
+            object-fit:contain;
+            
+        }
+        .price{
+            font-size: 13px;
+            font-weight: bold;
+            text-align: center;
+            margin:0 0 10px;
+           
+        }
+        .btn{padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        
+
+        
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="box box1">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff" alt="Shoes">
+            <div class="price">
+                <h3>Nike Shoes</h3>
+                <p class="price">₹4,999</p>
+                <button class="btn">Buy Now</button>
+            </div>
+        
+
+        </div>
+
+        <div class="box box2">
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30" alt="Watch">
+        </div>
+
+        <div class="box box3">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e" alt="Headphones">
+        </div>
+
+        <div class="box box4">
+            <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab" alt="Phone">
+        </div>
+        <div class="box box5">
+            <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b" alt="Headphones">
+        </div>
+        <div class="box box6">
+            <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f" alt="Camera">
+        </div>
+        <div class="box box7">
+            <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f" alt="Camera">
+        </div>
+        <div class="box box8">
+            <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853" alt="Laptop">
+        </div>
+        <div class="box box9">
+            <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8" alt="Tablet">
+        </div>
+
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container{
+            width: 1000px;
+            height: 1000px;
+            background-image:url('https://images.pexels.com/photos/6437443/pexels-photo-6437443.jpeg');
+            background-size: contain;
+            background-attachment: fixed;
+            position: relative;
+        }
+        #img1{
+            width: 200px;
+            height: 200px;
+            position:absolute;
+            object-position: center;
+            top: 10%;
+            left: 50%;
+        }
+        #glass{
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%,-50%);
+            width: 300px;
+            height: 200px;
+           background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(100px);
+            border-radius: 20px;
+           
+            color: white;
+            font-size: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="https://picsum.photos/seed/picsum/200/300" alt="" id="img1">
+        <div id="glass">welcome to the glass</div>
+    </div>
+
+        
+    
+</body>
+</html>

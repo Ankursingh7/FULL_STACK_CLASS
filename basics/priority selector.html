@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        input[data=null]{
+            border-radius: 15px;
+            padding-left: 15px;
+            border: 1px solid grey;
+        }
+        section h2{
+            color:blue;
+
+        }
+        section>h2{
+            color:green
+        }
+        h2~p{
+            color:red;
+            font-weight:900
+        }
+        h2+p{
+            color:violet;
+        }
+        button:active{
+            background-color: yellow;
+        }
+        /* button:hover{
+            background-color: black;
+            color:white;
+        } */
+         a:link{
+            color:red;
+            background-color: black;
+         }
+         a:visited{
+            color:yellow
+         }
+    </style>
+</head>
+<body>
+    <input data="null" type="email" placeholder="Email"/>
+    <br>
+    <br>
+    <input type="password" placeholder="Password"/>
+    <section>
+        <h2>Heading</h2>
+        <p>para 1</p>
+        <p>para2</p>
+    </section>
+    <button>Click Me</button>
+    <a href="www.gooogle.com">link</a>
+</body>
+</html>
